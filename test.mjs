@@ -162,18 +162,40 @@ try {
   await click('#open')
   assert.equal(await $('#cadence').inputValue(), 'weekly')
   await $('#cadence').selectOption('daily')
+  await shot('draft')
   await click('#apply')
   await focusIs('open', 'Saving returns focus to trigger')
   test((await txt('#summary')).includes('Daily'), 'New choice is committed')
   await click('#open')
+  await key('Tab')
+  await focusIs('details', 'Tab advances to activity highlights after reopening')
+  await shot('reopen')
   await click('#cancel')
   await focusIs('open', 'Cancel returns to trigger')
+  await shot('committed')
   await click('#open')
 
+  await key('Escape')
+  test(
+    (await txt('#summary')).includes('Daily'),
+    'A later dismissal preserves the saved daily schedule',
+  )
+  await click('#open')
   await viewport(390)
   await fit()
   await audit('Small screen after interaction')
   await shot('mobile')
+
+  const expectedLocale = (await $('html').getAttribute('lang')) === 'ar' ? 'ar/' : ''
+  assert.equal(
+    await $('[data-study]').getAttribute('href'),
+    'https://ethanchen7vm.github.io/ethanchen7vm/' + expectedLocale + name + '/',
+  )
+  assert.equal(
+    await $('[data-repo]').getAttribute('href'),
+    'https://github.com/ethanchen7vm/' + name,
+  )
+  await fit()
 
   assert.deepEqual([...problems], [])
   const report = {
