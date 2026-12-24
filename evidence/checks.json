@@ -1,0 +1,30 @@
+{
+  "project": "accessible-dialog-focus",
+  "mode": "local build",
+  "browser": "Chromium 159.0.8154.113",
+  "node": "v24.22.3",
+  "checks": [
+    "Default view · no page overflow at 320, 360, 390, 430, 768, 1024, 1440 CSS px",
+    "Initial view · axe-core 4.14.1 automated WCAG A/AA rule subset",
+    "Focus starts in schedule selector",
+    "Reverse Tab wraps to Save",
+    "Forward Tab wraps to schedule",
+    "Baseline loses trigger focus",
+    "Focus starts in schedule selector",
+    "Reverse Tab wraps to Save",
+    "Forward Tab wraps to schedule",
+    "Open dialog · axe-core 4.14.1 automated WCAG A/AA rule subset",
+    "Escape returns to trigger",
+    "Saving returns focus to trigger",
+    "New choice is committed",
+    "Cancel returns to trigger",
+    "Small screen after interaction · axe-core 4.14.1 automated WCAG A/AA rule subset"
+  ],
+  "captures": [
+    "overview",
+    "before",
+    "editor",
+    "after",
+    "mobile"
+  ]
+}

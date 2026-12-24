@@ -1,0 +1,19 @@
+{
+  "name": "accessible-dialog-focus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Keyboard entry, containment, cancel and focus restoration for a native settings dialog.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node serve.mjs",
+    "test": "node test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "axe-core": "4.14.1"
+  }
+}
