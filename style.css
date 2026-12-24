@@ -1,0 +1,380 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #152737;
+  --muted: #425568;
+  --brand: #194a90;
+  --paper: #f4f6fb;
+  --line: #cfd8df;
+  --tint: #e7edfb;
+  --serif: Georgia, 'Times New Roman', serif;
+  --focus: #aa3e04;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    16px/1.55 'Segoe UI',
+    Arial,
+    sans-serif;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.14;
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: clamp(2.1rem, 4vw, 3.55rem);
+  margin-block: 0.65rem 0.85rem;
+}
+h2 {
+  font-size: 1.38rem;
+}
+button,
+a,
+summary,
+select {
+  cursor: pointer;
+}
+button {
+  background: #fff;
+  border: 1px solid #81909f;
+  border-radius: 0.58rem;
+  min-height: 44px;
+  padding: 0.65rem 1.05rem;
+  font-weight: 650;
+  line-height: 1.35;
+  transition: background-color 0.15s;
+}
+button:hover {
+  background: var(--tint);
+}
+.primary {
+  color: white;
+  background: var(--brand);
+  border-color: var(--brand);
+}
+.primary:hover {
+  background: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px white;
+}
+a {
+  color: var(--brand);
+  text-underline-offset: 0.21rem;
+  font-weight: 650;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+p,
+.muted {
+  color: var(--muted);
+  max-width: 62ch;
+}
+header,
+main,
+footer,
+.before {
+  width: min(1120px, 91%);
+  margin-inline: auto;
+}
+header,
+footer,
+.line,
+.brand,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+header,
+.line,
+footer {
+  justify-content: space-between;
+}
+header {
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+header a {
+  text-decoration: none;
+}
+.brand {
+  gap: 0.65rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.04em;
+  font-weight: 750;
+}
+.brand svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--brand);
+}
+main {
+  margin-block: clamp(2rem, 6vw, 5.2rem);
+  min-height: 55vh;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1.2rem 0 2.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.eyebrow,
+.label {
+  font:
+    700 0.78rem/1.6 ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.panel,
+dialog {
+  border-radius: 1.25rem;
+  background: white;
+  border: 1px solid var(--line);
+  padding: clamp(1.1rem, 3vw, 2rem);
+  box-shadow: 0 12px 50px #15354c08;
+  min-width: 0;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 5em;
+  background: var(--tint);
+  padding: 0.26em 0.8em;
+  color: var(--brand);
+  font-weight: 650;
+  font-size: 0.86rem;
+}
+.panel small {
+  color: var(--muted);
+  font-size: 0.89rem;
+}
+button:disabled,
+[aria-disabled='true'] {
+  cursor: default;
+}
+input:not([type='checkbox']),
+select {
+  padding: 0.68rem 0.8rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: block;
+  border: 1px solid #697d8b;
+  background: #fff;
+  border-radius: 0.58rem;
+  margin-top: 0.36rem;
+}
+input,
+progress {
+  accent-color: var(--brand);
+}
+.before {
+  font-size: 0.94rem;
+  color: #773412;
+  background: #fff0d9;
+  border: 1px solid #d5a365;
+  padding: 0.7rem 1rem;
+  margin-top: 0.75rem;
+  border-radius: 0.65rem;
+}
+[hidden] {
+  display: none !important;
+}
+:where(button, a, select, input) {
+  scroll-margin: 1.5rem;
+}
+@media (max-width: 520px) {
+  header,
+  footer,
+  .line {
+    gap: 0.75rem;
+  }
+  header {
+    font-size: 0.83rem;
+  }
+  .row {
+    gap: 0.7rem;
+  }
+  .brand {
+    font-size: 1.15rem;
+  }
+  .brand svg {
+    width: 1.8rem;
+  }
+  button {
+    padding: 0.65rem 0.86rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .panel,
+  dialog,
+  .pill {
+    border: 1px solid CanvasText;
+  }
+  button {
+    border: 2px solid ButtonText;
+  }
+  a {
+    text-decoration: underline;
+  }
+  :focus-visible {
+    outline: 3px solid Highlight;
+    box-shadow: none;
+  }
+}
+
+:root {
+  --paper: #f3f6fc;
+  --brand: #254fbb;
+  --ink: #12213d;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.setting {
+  padding: 1.45rem 0;
+  border-top: 1px solid var(--line);
+}
+.setting:last-of-type {
+  padding-bottom: 0;
+}
+.setting p {
+  margin-top: 0.4rem;
+}
+h3 {
+  font-size: 1.13rem;
+  letter-spacing: -0.015em;
+}
+.panel h2 {
+  margin-bottom: 1.45rem;
+}
+aside {
+  padding: 2rem;
+  border-radius: 1.25rem;
+  background: #163783;
+  color: #fff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+aside .eyebrow,
+aside p {
+  color: #e0eeff;
+}
+aside h2 {
+  font-size: 2rem;
+  max-width: 12ch;
+  margin-block: 0.8rem;
+}
+aside p {
+  line-height: 1.72;
+}
+.waves {
+  height: 6.75rem;
+  position: relative;
+}
+.waves i {
+  position: absolute;
+  display: block;
+  width: 8rem;
+  height: 4rem;
+  top: 0.45rem;
+  border: 2px solid #bedaff;
+  transform: rotate(-18deg) skewX(25deg);
+  border-radius: 0.75rem;
+  background: #5590f7;
+}
+.waves i:nth-child(2) {
+  left: 3rem;
+  background: #4770c8cc;
+  top: 0.15rem;
+}
+.waves i:last-child {
+  left: 6rem;
+  background: #d0edffb3;
+  top: -0.2rem;
+}
+dialog {
+  width: min(92vw, 28rem);
+  margin: auto;
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: #0b1f45a3;
+  backdrop-filter: blur(4px);
+}
+dialog h2 {
+  font-size: 1.8rem;
+  margin: 0.4rem 0;
+}
+dialog p {
+  margin: 0.5rem 0 1.4rem;
+}
+dialog label {
+  font-weight: 650;
+}
+.check {
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.35rem 0 2.1rem;
+}
+.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+}
+.row {
+  justify-content: flex-end;
+}
+#status:not(:empty) {
+  color: var(--brand);
+  margin-top: 1.4rem;
+  font-weight: 650;
+}
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
